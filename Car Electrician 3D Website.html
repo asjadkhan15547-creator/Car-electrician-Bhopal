@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Electrician (कार इलेक्ट्रीशियन) | Piplani, Bhopal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Space Grotesk & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#07090e',
+                            900: '#0d111a',
+                            800: '#151c2c',
+                            700: '#1f293d',
+                        },
+                        electric: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        ambervolt: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism & Neon Glow Styling */
+        body {
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(21, 28, 44, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 15px 40px -5px rgba(14, 165, 233, 0.22);
+        }
+
+        .electric-glow {
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.45);
+        }
+
+        .amber-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+        }
+
+        /* 3D Canvas Container */
+        #hero-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #111d33 0%, #07090e 85%);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: inset 0 0 50px rgba(14, 165, 233, 0.12), 0 20px 50px rgba(0, 0, 0, 0.8);
+            cursor: grab;
+        }
+
+        #hero-canvas-container:active {
+            cursor: grabbing;
+        }
+
+        @media (min-width: 1024px) {
+            #hero-canvas-container {
+                height: 540px;
+            }
+        }
+
+        /* 3D Hotspot Markers */
+        .hotspot-marker {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .hotspot-pulse {
+            animation: pulseRing 2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+            70% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+
+        /* Subtle circuit grid background */
+        .circuit-bg {
+            background-image: 
+                radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px, 80px 80px;
+        }
+    </style>
+</head>
+<body class="circuit-bg antialiased selection:bg-sky-500 selection:text-white pb-20 md:pb-0">
+
+    <!-- Top Emergency / Quick Contact Bar -->
+    <div class="bg-gradient-to-r from-sky-950 via-carbon-900 to-sky-950 border-b border-sky-500/20 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sky-300 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Open Today • Piplani, Bhopal (सभी चार पहिया वाहनों की इलेक्ट्रिकल रिपेयर)</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+918223049661" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-phone-volume"></i> +91 82230 49661
+                </a>
+                <a href="https://maps.app.goo.gl/zA19PJHpcmMjppiD6?g_st=ac" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1 text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-location-dot text-sky-400"></i> Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-carbon-950/85 backdrop-blur-lg border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-lg electric-glow group-hover:scale-105 transition">
+                    <i class="fa-solid fa-bolt text-lg sm:text-xl text-amber-300"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                        CAR <span class="text-sky-400">ELECTRICIAN</span> <span class="text-amber-300 text-sm sm:text-base font-semibold">(कार इलेक्ट्रीशियन)</span>
+                    </span>
+                    <span class="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide">
+                        All Four-Wheeler Diagnostics &amp; AC Service • Piplani, Bhopal
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#interactive-3d" class="hover:text-sky-400 transition">3D Car Scan</a>
+                <a href="#services" class="hover:text-sky-400 transition">Services (सेवाएं)</a>
+                <a href="#booking" class="hover:text-sky-400 transition">Book Appointment</a>
+                <a href="#location" class="hover:text-sky-400 transition">Location</a>
+            </nav>
+
+            <!-- CTA Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://wa.me/918223049661?text=Hello%20Car%20Electrician%20(कार%20इलेक्ट्रीशियन),%20mujhe%20apni%20car%20ke%20electrical%20checkup%20ke%20liye%20baat%20karni%20hai." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg transition">
+                    <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </a>
+                <a href="tel:+918223049661" class="bg-sky-500 hover:bg-sky-400 text-slate-950 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg electric-glow transition">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Now</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section + Interactive 3D Diagnostic Car -->
+    <section id="interactive-3d" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Left Hero Content -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-microchip text-amber-400"></i>
+                    <span>Car Electrician (कार इलेक्ट्रीशियन) • Piplani, Bhopal</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                    Car Starting Trouble, Wiring Fault, or <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400">AC Issue?</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Complete Four-Wheeler Electrical &amp; AC Diagnostics. <br>
+                    <span class="text-amber-300 font-medium">सभी चार पहिया वाहनों की बैटरी, वायरिंग, अल्टरनेटर, हेडलाइट, कंप्यूटर स्कैनिंग और एसी की संपूर्ण रिपेयरिंग।</span>
+                </p>
+
+                <!-- Primary Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                    <a href="tel:+918223049661" class="flex-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-3 shadow-xl electric-glow transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone-volume text-lg"></i>
+                        <div class="text-left">
+                            <span class="block text-[11px] uppercase tracking-wider text-sky-100">Instant Help / Emergency</span>
+                            <span class="text-base">+91 82230 49661</span>
+                        </div>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/zA19PJHpcmMjppiD6?g_st=ac" target="_blank" rel="noopener" class="flex-1 glass-card hover:bg-slate-800/80 text-white font-semibold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-diamond-turn-right text-amber-400 text-xl"></i>
+                        <div class="text-left">
+                            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Piplani, Bhopal</span>
+                            <span class="text-base">Get Directions</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Trust Stats -->
+                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
+                    <div>
+                        <p class="font-display text-2xl font-bold text-white">100%</p>
+                        <p class="text-xs text-slate-400">OBD Computer Scan</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-bold text-sky-400">All Cars</p>
+                        <p class="text-xs text-slate-400">Petrol, Diesel &amp; CNG</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-bold text-amber-400">Fast</p>
+                        <p class="text-xs text-slate-400">Same-Day Fault Fix</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive 3D Car Canvas -->
+            <div class="lg:col-span-7">
+                <div id="hero-canvas-container" class="group">
+                    <!-- Top 3D Overlay Controls -->
+                    <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <div class="bg-carbon-950/80 backdrop-blur-md border border-sky-500/30 px-3.5 py-1.5 rounded-xl flex items-center gap-2 text-xs text-sky-300">
+                            <i class="fa-solid fa-rotate text-amber-400 animate-spin" style="animation-duration: 8s;"></i>
+                            <span>Drag to Rotate 360° • Tap Glowing Nodes to Inspect</span>
+                        </div>
+                        <div class="flex gap-2 pointer-events-auto">
+                            <button id="toggle-headlights-btn" class="bg-carbon-900/90 hover:bg-sky-500/20 border border-amber-400/50 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-lg">
+                                <i class="fa-solid fa-lightbulb"></i> High-Beam Test
+                            </button>
+                            <button id="reset-cam-btn" class="bg-carbon-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-medium transition">
+                                <i class="fa-solid fa-crosshairs"></i> Reset View
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic 2D Projected Hotspots synced with 3D Car Coordinates -->
+                    <div id="hotspot-overlay" class="absolute inset-0 pointer-events-none z-10"></div>
+
+                    <!-- Active Hotspot Diagnostic Card Drawer -->
+                    <div id="diagnostic-hud" class="absolute bottom-4 left-4 right-4 z-20 bg-carbon-950/90 backdrop-blur-xl border border-sky-400/40 rounded-2xl p-4 transition-all duration-300 shadow-2xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <div id="hud-icon" class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-car-battery text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span id="hud-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Live System Node</span>
+                                        <h3 id="hud-title" class="font-display font-bold text-white text-base sm:text-lg">Battery &amp; Charging System</h3>
+                                    </div>
+                                    <p id="hud-desc" class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                                        Digital load testing, battery replacement, terminal cleaning &amp; alternator charging check (बैटरी चेक और रिप्लेसमेंट).
+                                    </p>
+                                </div>
+                            </div>
+                            <a id="hud-book-btn" href="#booking" class="shrink-0 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center transition">
+                                Book Checkup <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Section (Bilingual English + Hindi) -->
+    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <span class="text-sky-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Complete Auto Electrical Solutions</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                Our Specialized Workshop Services
+            </h2>
+            <p class="text-amber-300/90 font-medium text-base sm:text-lg mt-2">
+                हमारी प्रमुख कार इलेक्ट्रिकल और डायग्नोस्टिक सेवाएं
+            </p>
+        </div>
+
+        <!-- 7 Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+            
+            <!-- Service 1: Battery -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                            <i class="fa-solid fa-car-battery"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-sky-300">01</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Battery Check &amp; Replacement</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">बैटरी चेक और रिप्लेसमेंट</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        Accurate cranking voltage test, jump-start support, battery drain troubleshooting, and genuine replacement batteries for all cars.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Exide • Amaron • All Brands</span>
+                    <button onclick="selectServiceForBooking('Battery Check & Replacement')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 2: Wiring Fault -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-amber-300">02</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Wiring Fault Repair</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">वायरिंग फॉल्ट रिपेयर</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        Short-circuit tracing, rat-bite harness restoration, fuse box repair, power window &amp; central locking wiring fixes.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Safe OEM-Grade Harnessing</span>
+                    <button onclick="selectServiceForBooking('Wiring Fault Repair')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 3: Alternator & Starter -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-sky-300">03</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Alternator &amp; Starter Motor</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">अल्टरनेटर और स्टार्टर मोटर</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        Self-starter motor overhaul, solenoid switch repair, alternator charging coil &amp; rectifier repair so your car starts effortlessly.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Self &amp; Dynamo Specialists</span>
+                    <button onclick="selectServiceForBooking('Alternator & Starter Motor Repair')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 4: Headlight & Lighting -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-amber-300">04</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Headlight &amp; Lighting System</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">हेडलाइट और लाइटिंग सिस्टम</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        High-power LED &amp; HID projector upgrades, relay wiring installation, fog lamps, DRLs, brake &amp; indicator light repairs.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Crystal-Clear Night Vision</span>
+                    <button onclick="selectServiceForBooking('Headlight & Lighting System')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 5: Advanced Car Diagnosis -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card border-sky-400/30">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xl">
+                            <i class="fa-solid fa-laptop-medical"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300">05 • OBD2</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Advanced Car Diagnosis</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">एडवांस कार कंप्यूटर डायग्नोसिस</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        OBD-II computerized fault code scanning, Check Engine Light reset, ABS/Airbag sensor calibration, and ECM diagnostics.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">All Indian &amp; Imported Cars</span>
+                    <button onclick="selectServiceForBooking('Advanced Car Computer Diagnosis')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 6: AC Electrical Service -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between tilt-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                            <i class="fa-solid fa-snowflake"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-sky-300">06</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">AC Electrical Service</h3>
+                    <p class="text-amber-400 text-sm font-semibold mt-0.5">एसी इलेक्ट्रिकल सर्विस और रिपेयर</p>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        AC compressor clutch coil repair, blower motor &amp; resistor replacement, cooling fan relay &amp; climate control sensor repair.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Chilling AC Performance</span>
+                    <button onclick="selectServiceForBooking('Car AC Electrical Service')" class="text-sky-400 hover:text-sky-300 text-sm font-semibold flex items-center gap-1 transition">
+                        Book Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 7: Full Width Banner Card for All Four-Wheeler Complete Service -->
+            <div class="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-carbon-800/90 via-sky-950/50 to-carbon-800/90 border-sky-400/40 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white text-2xl shrink-0 electric-glow">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">All Four-Wheeler Complete Electrical Service</h3>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Hatchback • Sedan • SUV • Commercial</span>
+                        </div>
+                        <p class="text-amber-300 text-sm sm:text-base font-medium mt-1">
+                            सभी चार पहिया वाहनों (Maruti, Hyundai, Tata, Mahindra, Toyota, Honda, Kia, VW आदि) की संपूर्ण इलेक्ट्रिकल सर्विस।
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+                    <button onclick="selectServiceForBooking('All Four-Wheeler Complete Electrical Service')" class="flex-1 lg:flex-initial bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition text-sm">
+                        Schedule Full Inspection
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Booking Form & Location Section -->
+    <section id="booking" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left: Quick WhatsApp Appointment Booking Form -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border-sky-500/30">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Fast Workshop Slot / Callback</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                    Book Car Electrical Checkup
+                </h2>
+                <p class="text-slate-300 text-sm mt-1 mb-6">
+                    अपनी गाड़ी की समस्या चुनें और सीधे WhatsApp पर अपॉइंटमेंट बुक करें या कॉल बैक पाएं।
+                </p>
+
+                <form id="whatsapp-booking-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Your Name (आपका नाम) *</label>
+                            <input type="text" id="cust-name" required placeholder="e.g., Rahul Sharma" class="w-full bg-carbon-950/90 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Mobile Number (मोबाइल नंबर) *</label>
+                            <input type="tel" id="cust-phone" required placeholder="e.g., 98260 XXXXX" class="w-full bg-carbon-950/90 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Car Model / Type (गाड़ी का मॉडल) *</label>
+                            <input type="text" id="car-model" required placeholder="e.g., Swift, Creta, Nexon, Bolero" class="w-full bg-carbon-950/90 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Electrical Issue (समस्या चुनें) *</label>
+                            <select id="service-select" class="w-full bg-carbon-950/90 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                                <option value="Battery Check & Replacement">Battery Check &amp; Replacement (बैटरी चेक)</option>
+                                <option value="Wiring Fault Repair">Wiring Fault Repair (वायरिंग फॉल्ट)</option>
+                                <option value="Alternator & Starter Motor Repair">Alternator &amp; Starter Motor (अल्टरनेटर / सेल्फ)</option>
+                                <option value="Headlight & Lighting System">Headlight &amp; Lighting System (हेडलाइट रिपेयर)</option>
+                                <option value="Advanced Car Computer Diagnosis">Advanced Car Computer Diagnosis (OBD स्कैन)</option>
+                                <option value="Car AC Electrical Service">Car AC Electrical Service (एसी इलेक्ट्रिकल)</option>
+                                <option value="All Four-Wheeler Complete Electrical Service">Complete Car Electrical Checkup (संपूर्ण सर्विस)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Additional Details (Optional)</label>
+                        <textarea id="issue-notes" rows="2" placeholder="Describe any warning lights, starting problem, or preferred visit time..." class="w-full bg-carbon-950/90 border border-slate-700 focus:border-sky-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition"></textarea>
+                    </div>
+
+                    <!-- Inline Confirmation Message Box (No alert() used) -->
+                    <div id="booking-status-box" class="hidden rounded-xl p-3.5 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-sm flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                        <span>Opening WhatsApp with your booking details... You can also call us directly at <strong>+91 82230 49661</strong>.</span>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-lg transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Send Booking on WhatsApp</span>
+                        </button>
+                        <a href="tel:+918223049661" class="bg-carbon-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-phone text-sky-400"></i>
+                            <span>Direct Call</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Workshop Location & Hours Card -->
+            <div id="location" class="lg:col-span-5 space-y-6">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-amber-400/25">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Car Electrician • कार इलेक्ट्रीशियन</span>
+                    <h3 class="font-display text-2xl font-bold text-white mt-1">Piplani, Bhopal Location</h3>
+                    
+                    <div class="mt-5 space-y-4 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Workshop Address:</p>
+                                <p class="text-slate-300 leading-relaxed mt-0.5">
+                                    Shop No. 1, SOS Balaji Nagar, Khajuri Kalan Rd, Phase 3, Piplani, Bhopal, Madhya Pradesh 462022
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                                <i class="fa-solid fa-phone-volume text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">24/7 Inquiry &amp; Booking Line:</p>
+                                <a href="tel:+918223049661" class="text-sky-400 hover:text-sky-300 font-bold text-base block mt-0.5">
+                                    +91 82230 49661
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Working Hours:</p>
+                                <p class="text-slate-300 mt-0.5">Monday – Sunday: 9:30 AM – 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Google Maps Card -->
+                    <div class="mt-6 rounded-2xl overflow-hidden border border-slate-700/80 bg-carbon-950 relative">
+                        <div class="p-5 bg-gradient-to-br from-slate-900 to-carbon-950 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 mb-3">
+                                <i class="fa-solid fa-map-location-dot text-xl"></i>
+                            </div>
+                            <p class="font-display font-bold text-white text-base">SOS Balaji Nagar, Khajuri Kalan Rd</p>
+                            <p class="text-xs text-slate-400 mt-1">Phase 3, Piplani, Bhopal • Easy Four-Wheeler Parking</p>
+                            <a href="https://maps.app.goo.gl/zA19PJHpcmMjppiD6?g_st=ac" target="_blank" rel="noopener" class="mt-4 w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Open in Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/90 bg-carbon-950 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div>
+                <p class="font-display font-bold text-white text-lg">CAR ELECTRICIAN <span class="text-amber-300">(कार इलेक्ट्रीशियन)</span></p>
+                <p class="text-xs text-slate-400 mt-1">
+                    Shop No. 1, SOS Balaji Nagar, Khajuri Kalan Rd, Phase 3, Piplani, Bhopal, MP 462022
+                </p>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="tel:+918223049661" class="text-sky-400 hover:underline font-semibold">+91 82230 49661</a>
+                <span class="text-slate-700">|</span>
+                <a href="https://maps.app.goo.gl/zA19PJHpcmMjppiD6?g_st=ac" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-semibold">Google Maps</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Action Bar (Fixed Bottom on Mobile, Floating Corner on Desktop) -->
+    <div class="fixed bottom-0 left-0 right-0 md:bottom-6 md:right-6 md:left-auto z-50 bg-carbon-950/95 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border-t border-slate-800 md:border-none p-3 md:p-0 flex items-center justify-center gap-3">
+        <a href="tel:+918223049661" class="flex-1 md:flex-initial bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold py-3 px-5 rounded-2xl shadow-2xl electric-glow flex items-center justify-center gap-2 text-sm transition transform hover:scale-105">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Call +91 82230 49661</span>
+        </a>
+        <a href="https://wa.me/918223049661?text=Hello%20Car%20Electrician%20(कार%20इलेक्ट्रीशियन),%20mujhe%20car%20electrical%20service%20chahiye." target="_blank" rel="noopener" class="flex-1 md:flex-initial bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 rounded-2xl shadow-2xl flex items-center justify-center gap-2 text-sm transition transform hover:scale-105">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- Three.js Interactive 3D Car Diagnostic Scene & UI Logic -->
+    <script>
+        // Helper to select a service from cards and scroll smoothly to booking form
+        function selectServiceForBooking(serviceName) {
+            const selectEl = document.getElementById('service-select');
+            const bookingSection = document.getElementById('booking');
+            if (selectEl) {
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === serviceName) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // WhatsApp Booking Form Handler
+        document.getElementById('whatsapp-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const car = document.getElementById('car-model').value.trim();
+            const service = document.getElementById('service-select').value;
+            const notes = document.getElementById('issue-notes').value.trim();
+
+            const statusBox = document.getElementById('booking-status-box');
+            statusBox.classList.remove('hidden');
+
+            const message = `*New Car Electrical Booking - Car Electrician (कार इलेक्ट्रीशियन), Bhopal*%0A` +
+                            `• *Name:* ${encodeURIComponent(name)}%0A` +
+                            `• *Phone:* ${encodeURIComponent(phone)}%0A` +
+                            `• *Car Model:* ${encodeURIComponent(car)}%0A` +
+                            `• *Service Needed:* ${encodeURIComponent(service)}%0A` +
+                            (notes ? `• *Details:* ${encodeURIComponent(notes)}` : '');
+
+            const whatsappUrl = `https://wa.me/918223049661?text=${message}`;
+            window.open(whatsappUrl, '_blank', 'noopener');
+        });
+
+        // 3D Tilt Effect on Service Cards (Desktop Pointer)
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -4;
+                const rotateY = ((x - centerX) / centerX) * 4;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+
+        // =========================================================================
+        // THREE.JS INTERACTIVE 3D DIAGNOSTIC CAR SCENE
+        // =========================================================================
+        window.onload = function() {
+            const container = document.getElementById('hero-canvas-container');
+            const hotspotOverlay = document.getElementById('hotspot-overlay');
+            if (!container || typeof THREE === 'undefined') return;
+
+            // Scene, Camera, Renderer
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x07090e, 0.045);
+
+            const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0x38bdf8, 0.65);
+            scene.add(ambientLight);
+
+            const dirLight1 = new THREE.DirectionalLight(0x38bdf8, 1.4);
+            dirLight1.position.set(5, 8, 6);
+            scene.add(dirLight1);
+
+            const dirLight2 = new THREE.DirectionalLight(0xfbbf24, 0.9);
+            dirLight2.position.set(-6, 4, -5);
+            scene.add(dirLight2);
+
+            // Futuristic Diagnostic Grid Floor
+            const gridHelper = new THREE.GridHelper(18, 28, 0x0ea5e9, 0x152238);
+            gridHelper.position.y = -0.65;
+            scene.add(gridHelper);
+
+            // Glowing Scanner Ring beneath Car
+            const ringGeo = new THREE.RingGeometry(2.55, 2.65, 64);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+            const scannerRing = new THREE.Mesh(ringGeo, ringMat);
+            scannerRing.rotation.x = -Math.PI / 2;
+            scannerRing.position.y = -0.64;
+            scene.add(scannerRing);
+
+            // Build Procedural Sleek 3D Car Group
+            const carGroup = new THREE.Group();
+            scene.add(carGroup);
+
+            // Materials
+            const bodyMat = new THREE.MeshStandardMaterial({
+                color: 0x0f172a,
+                metalness: 0.85,
+                roughness: 0.22,
+                transparent: true,
+                opacity: 0.92
+            });
+
+            const wireMat = new THREE.LineBasicMaterial({
+                color: 0x38bdf8,
+                transparent: true,
+                opacity: 0.55
+            });
+
+            const glassMat = new THREE.MeshStandardMaterial({
+                color: 0x0284c7,
+                metalness: 0.9,
+                roughness: 0.1,
+                transparent: true,
+                opacity: 0.45
+            });
+
+            // Helper to add mesh with wireframe edge overlay
+            function addCarPart(geometry, material, x, y, z, scaleX = 1, scaleY = 1, scaleZ = 1) {
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(x, y, z);
+                mesh.scale.set(scaleX, scaleY, scaleZ);
+                
+                const edges = new THREE.EdgesGeometry(geometry);
+                const line = new THREE.LineSegments(edges, wireMat);
+                mesh.add(line);
+                
+                carGroup.add(mesh);
+                return mesh;
+            }
+
+            // Main Lower Chassis
+            addCarPart(new THREE.BoxGeometry(1.9, 0.55, 4.3), bodyMat, 0, -0.1, 0);
+            // Front Hood Slope
+            addCarPart(new THREE.BoxGeometry(1.82, 0.42, 1.35), bodyMat, 0, -0.02, 1.45);
+            // Cabin / Roof
+            addCarPart(new THREE.BoxGeometry(1.58, 0.55, 2.05), glassMat, 0, 0.42, -0.15);
+            // Roof Cap
+            addCarPart(new THREE.BoxGeometry(1.52, 0.08, 1.85), bodyMat, 0, 0.71, -0.18);
+
+            // Glowing Internal Electrical Components (Visible through semi-transparent chassis)
+            const batteryMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.42, 0.28, 0.32),
+                new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+            );
+            batteryMesh.position.set(-0.5, 0.08, 1.65);
+            carGroup.add(batteryMesh);
+
+            const alternatorMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.22, 0.22, 0.35, 16),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+            );
+            alternatorMesh.rotation.z = Math.PI / 2;
+            alternatorMesh.position.set(0.35, 0.05, 1.5);
+            carGroup.add(alternatorMesh);
+
+            const acCoreMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.85, 0.24, 0.28),
+                new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+            );
+            acCoreMesh.position.set(0, 0.15, 0.75);
+            carGroup.add(acCoreMesh);
+
+            // Pulsing Electrical Wiring Conduit Lines inside Car
+            const circuitPoints = [
+                new THREE.Vector3(-0.5, 0.12, 1.65),
+                new THREE.Vector3(0.35, 0.12, 1.5),
+                new THREE.Vector3(0, 0.15, 0.75),
+                new THREE.Vector3(0, 0.05, -0.4),
+                new THREE.Vector3(-0.65, 0.05, -1.8),
+                new THREE.Vector3(0.65, 0.05, -1.8)
+            ];
+            const circuitGeo = new THREE.BufferGeometry().setFromPoints(circuitPoints);
+            const circuitLineMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, linewidth: 2 });
+            const circuitLine = new THREE.Line(circuitGeo, circuitLineMat);
+            carGroup.add(circuitLine);
+
+            // Wheels (4)
+            const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.26, 24);
+            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.6, metalness: 0.4 });
+            const rimMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+
+            const wheelPositions = [
+                [-0.96, -0.28, 1.35],
+                [0.96, -0.28, 1.35],
+                [-0.96, -0.28, -1.35],
+                [0.96, -0.28, -1.35]
+            ];
+
+            wheelPositions.forEach(pos => {
+                const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+                wheel.rotation.z = Math.PI / 2;
+                wheel.position.set(pos[0], pos[1], pos[2]);
+                const edges = new THREE.EdgesGeometry(wheelGeo);
+                wheel.add(new THREE.LineSegments(edges, rimMat));
+                carGroup.add(wheel);
+            });
+
+            // Headlights & High-Beam Cones
+            const headlightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const leftHeadlight = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 0.08), headlightMat);
+            leftHeadlight.position.set(-0.66, 0.02, 2.15);
+            carGroup.add(leftHeadlight);
+
+            const rightHeadlight = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 0.08), headlightMat);
+            rightHeadlight.position.set(0.66, 0.02, 2.15);
+            carGroup.add(rightHeadlight);
+
+            // Tail Lights
+            const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+            const tailBar = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.1, 0.06), tailMat);
+            tailBar.position.set(0, 0.08, -2.15);
+            carGroup.add(tailBar);
+
+            // Volumetric High-Beam Light Cones (Toggleable)
+            const beamGeo = new THREE.ConeGeometry(0.65, 3.2, 24, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: 0xbae6fd,
+                transparent: true,
+                opacity: 0.22,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+
+            const leftBeam = new THREE.Mesh(beamGeo, beamMat);
+            leftBeam.rotation.x = -Math.PI / 2;
+            leftBeam.position.set(-0.66, -0.05, 3.75);
+            carGroup.add(leftBeam);
+
+            const rightBeam = new THREE.Mesh(beamGeo, beamMat);
+            rightBeam.rotation.x = -Math.PI / 2;
+            rightBeam.position.set(0.66, -0.05, 3.75);
+            carGroup.add(rightBeam);
+
+            let highBeamsOn = true;
+            document.getElementById('toggle-headlights-btn').addEventListener('click', () => {
+                highBeamsOn = !highBeamsOn;
+                leftBeam.visible = highBeamsOn;
+                rightBeam.visible = highBeamsOn;
+                headlightMat.color.setHex(highBeamsOn ? 0xffffff : 0x38bdf8);
+            });
+
+            // Floating Electrical Spark Particles
+            const sparkCount = 45;
+            const sparkGeo = new THREE.BufferGeometry();
+            const sparkPositions = new Float32Array(sparkCount * 3);
+            for (let i = 0; i < sparkCount * 3; i += 3) {
+                sparkPositions[i] = (Math.random() - 0.5) * 5.5;
+                sparkPositions[i + 1] = Math.random() * 2.2 - 0.4;
+                sparkPositions[i + 2] = (Math.random() - 0.5) * 6.5;
+            }
+            sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
+            const sparkMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.06, transparent: true, opacity: 0.8 });
+            const sparks = new THREE.Points(sparkGeo, sparkMat);
+            scene.add(sparks);
+
+            // Interactive 3D Hotspots Data
+            const hotspots = [
+                {
+                    id: 'battery',
+                    label: 'Battery',
+                    icon: 'fa-car-battery',
+                    pos: new THREE.Vector3(-0.55, 0.28, 1.65),
+                    title: 'Battery & Charging System',
+                    serviceValue: 'Battery Check & Replacement',
+                    desc: 'Digital load testing, battery replacement, terminal cleaning & voltage check (बैटरी चेक और रिप्लेसमेंट).'
+                },
+                {
+                    id: 'alternator',
+                    label: 'Alternator',
+                    icon: 'fa-gears',
+                    pos: new THREE.Vector3(0.45, 0.28, 1.45),
+                    title: 'Alternator & Starter Motor',
+                    serviceValue: 'Alternator & Starter Motor Repair',
+                    desc: 'Self-starter motor overhaul, dynamo repair & charging coil restoration (अल्टरनेटर और स्टार्टर मोटर).'
+                },
+                {
+                    id: 'headlight',
+                    label: 'Headlights',
+                    icon: 'fa-lightbulb',
+                    pos: new THREE.Vector3(0.7, 0.12, 2.15),
+                    title: 'Headlight & LED Lighting',
+                    serviceValue: 'Headlight & Lighting System',
+                    desc: 'High-beam LED upgrades, relay wiring, fog lamps & indicator repairs (हेडलाइट और लाइटिंग सिस्टम).'
+                },
+                {
+                    id: 'ac',
+                    label: 'AC System',
+                    icon: 'fa-snowflake',
+                    pos: new THREE.Vector3(0, 0.35, 0.75),
+                    title: 'Car AC Electrical Service',
+                    serviceValue: 'Car AC Electrical Service',
+                    desc: 'AC compressor clutch coil, blower motor, cooling fan relay & sensor repair (एसी इलेक्ट्रिकल सर्विस).'
+                },
+                {
+                    id: 'obd',
+                    label: 'OBD Scan',
+                    icon: 'fa-laptop-medical',
+                    pos: new THREE.Vector3(-0.35, 0.52, -0.1),
+                    title: 'Advanced Computer Diagnosis',
+                    serviceValue: 'Advanced Car Computer Diagnosis',
+                    desc: 'OBD-II fault code scanning, Check Engine light reset & sensor calibration (एडवांस कार डायग्नोसिस).'
+                }
+            ];
+
+            // Create DOM markers for each hotspot
+            hotspots.forEach((spot, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'hotspot-marker pointer-events-auto flex items-center gap-1.5 bg-carbon-950/90 hover:bg-sky-500 text-white hover:text-slate-950 border border-sky-400 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg hotspot-pulse';
+                btn.innerHTML = `<i class="fa-solid ${spot.icon} text-amber-400"></i><span>${spot.label}</span>`;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateDiagnosticHUD(spot);
+                });
+                hotspotOverlay.appendChild(btn);
+                spot.el = btn;
+            });
+
+            function updateDiagnosticHUD(spot) {
+                document.getElementById('hud-icon').innerHTML = `<i class="fa-solid ${spot.icon} text-lg"></i>`;
+                document.getElementById('hud-title').textContent = spot.title;
+                document.getElementById('hud-desc').textContent = spot.desc;
+                const bookBtn = document.getElementById('hud-book-btn');
+                bookBtn.onclick = function() {
+                    selectServiceForBooking(spot.serviceValue);
+                };
+            }
+
+            // Orbit Camera Controls (Mouse + Touch Drag)
+            let targetAzimuth = 0.65;
+            let targetElevation = 0.38;
+            let currentAzimuth = 0.65;
+            let currentElevation = 0.38;
+            const radius = 6.2;
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+            let autoRotate = true;
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                autoRotate = false;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - prevX;
+                const deltaY = e.clientY - prevY;
+                prevX = e.clientX;
+                prevY = e.clientY;
+
+                targetAzimuth -= deltaX * 0.008;
+                targetElevation = Math.max(0.12, Math.min(1.1, targetElevation + deltaY * 0.006));
+            });
+
+            // Touch Support for Mobile 3D Rotation
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    autoRotate = false;
+                    prevX = e.touches[0].clientX;
+                    prevY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const deltaX = e.touches[0].clientX - prevX;
+                const deltaY = e.touches[0].clientY - prevY;
+                prevX = e.touches[0].clientX;
+                prevY = e.touches[0].clientY;
+
+                targetAzimuth -= deltaX * 0.01;
+                targetElevation = Math.max(0.12, Math.min(1.1, targetElevation + deltaY * 0.008));
+            }, { passive: true });
+
+            document.getElementById('reset-cam-btn').addEventListener('click', () => {
+                targetAzimuth = 0.65;
+                targetElevation = 0.38;
+                autoRotate = true;
+            });
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Main Animation Loop
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                if (autoRotate && !isDragging) {
+                    targetAzimuth += 0.0035;
+                }
+
+                // Smooth camera damping
+                currentAzimuth += (targetAzimuth - currentAzimuth) * 0.08;
+                currentElevation += (targetElevation - currentElevation) * 0.08;
+
+                camera.position.x = radius * Math.sin(currentAzimuth) * Math.cos(currentElevation);
+                camera.position.y = radius * Math.sin(currentElevation) + 0.3;
+                camera.position.z = radius * Math.cos(currentAzimuth) * Math.cos(currentElevation);
+                camera.lookAt(0, 0.05, 0);
+
+                // Subtle pulse on internal electrical components & scanner ring
+                const pulse = 0.65 + Math.sin(elapsed * 4) * 0.35;
+                batteryMesh.scale.setScalar(0.95 + pulse * 0.08);
+                alternatorMesh.rotation.x = elapsed * 3;
+                scannerRing.scale.setScalar(0.98 + Math.sin(elapsed * 2) * 0.03);
+
+                // Float sparks gently
+                sparks.rotation.y = elapsed * 0.15;
+
+                // Update 2D screen positions of 3D hotspots
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+
+                hotspots.forEach(spot => {
+                    const projected = spot.pos.clone().project(camera);
+                    const x = (projected.x * 0.5 + 0.5) * width;
+                    const y = (-(projected.y * 0.5) + 0.5) * height;
+
+                    if (projected.z < 1 && x > 20 && x < width - 20 && y > 55 && y < height - 95) {
+                        spot.el.style.display = 'flex';
+                        spot.el.style.left = `${x}px`;
+                        spot.el.style.top = `${y}px`;
+                    } else {
+                        spot.el.style.display = 'none';
+                    }
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        };
+    </script>
+</body>
+</html>
